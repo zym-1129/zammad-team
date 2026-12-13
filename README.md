@@ -8,29 +8,41 @@
 
 当前实现提交在 `feature/ticket-system` 分支，通过 Pull Request 评审；合并前请按下面的分支命令获取，`main` 仍可能只有环境与设计文件。合并后可使用主分支。
 
-## 新电脑首次运行（Windows）
-
-先安装 Python 3.14 和 Git，具体点击步骤见[技术选型与环境安装](docs/技术选型与环境安装.md)。在 PowerShell 执行：
+## 新电脑双击运行（Windows 10/11 64 位）
 
 ```powershell
 git clone -b feature/ticket-system https://github.com/zym-1129/zammad-team.git
+```
+
+打开得到的文件夹，双击 **小组工单.exe**，点击 **启动本机服务**。首次自动释放内置环境、创建数据库与账号，成功后自动打开浏览器。**不需要另装 Python、数据库或依赖，也不需要先运行 setup.cmd。** 不要只复制 exe，保留整个仓库；下载源码 ZIP 时先全部解压。
+
+启动器提供：
+
+- **访问范围**：仅本机、当前局域网 IP、已连接的 Tailscale IP；默认仅本机。
+- **启动本机服务 / 应用地址并重启**：选择主机地址和端口，保留原数据库切换服务。
+- **复制共享地址**：发给队友，其他人访问同一台主机。
+- **连接小组服务**：粘贴主机网址打开，队友不必另起数据库。
+- **打开系统、停止服务、数据文件夹、创建桌面快捷方式**。
+
+详细点击、自动建库、同一 Wi-Fi 与异地共享、防火墙、备份步骤见 **[双击启动与共享使用](docs/双击启动与共享使用.md)**。异地连接需要另行配置 Tailscale，不会自动安装 VPN 或开放防火墙。
+
+Python 与依赖已封装在 `runtime/windows-x64.zip`，首次释放到工具目录 `Runtimes`；数据库、截图、密钥放在独立的 `Data`。默认工具目录有 D 盘时为 `D:\TicketSystemTools`，否则为用户目录下 `TicketSystemTools`。个人主机地址与连接偏好保存在本机 Data，不上传 GitHub。
+
+## 源码开发启动（可选）
+
+要编辑、调试 Python 代码，再安装 Python 3.14 和 Git，按[环境安装说明](docs/技术选型与环境安装.md)执行：
+
+```powershell
 Set-Location zammad-team
 .\setup.cmd --demo
 .\start.cmd
 ```
 
-等待安装输出 `Setup complete`，启动后打开 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**。服务窗口保持打开，按 `Ctrl+C` 停止。以后启动只运行 `start.cmd`。
-
-默认把虚拟环境与数据放在 `D:\TicketSystemTools`；没有 D 盘则使用用户目录下的 `TicketSystemTools`。可指定目录，但安装和启动必须一致：
-
-```powershell
-.\setup.cmd --demo --tools-root 'C:\TicketSystemTools'
-.\start.cmd --tools-root 'C:\TicketSystemTools'
-```
+看到启动地址后打开浏览器，保持服务终端运行，按 Ctrl+C 停止。日常只需 start.cmd。自选工具目录时，setup/start 都带相同的 `--tools-root`。两种运行方式都使用相同规则定位 Data；已有服务占用端口时，不要重复启动。
 
 ### 演示账号
 
-仅执行 `setup.cmd --demo` 时创建，初始密码均为 **`123456`**，仅用于本机练习。
+首次通过桌面启动器启动本机服务，或执行 `setup.cmd --demo` 时创建，初始密码均为 **`123456`**，仅用于本机练习。
 
 | 身份 | 账号 |
 | --- | --- |
@@ -42,6 +54,7 @@ Set-Location zammad-team
 
 ## 使用与维护文档
 
+- [双击启动与共享使用](docs/双击启动与共享使用.md)：无需安装 Python 的程序入口、主机地址选择、局域网和异地共用。
 - [管理员操作手册](docs/管理员操作手册.md)：首次安装、创建账号、分工、共享访问、停机和备份。
 - [使用者操作手册](docs/使用者操作手册.md)：普通用户和处理人员逐步点击、完整演练。
 - [技术选型与环境安装](docs/技术选型与环境安装.md)：依赖、工具目录、VS Code、配置变量和故障排查。
@@ -58,7 +71,8 @@ Set-Location zammad-team
 | `helpdesk/forms.py`、`services.py` | 输入校验、权限、事务和业务操作 |
 | `helpdesk/views/` | 工单与用户页面 |
 | `templates/`、`static/` | 界面与本地资源 |
-| `scripts/` | 安装、启动、环境检查 |
+| `scripts/` | 源码开发安装、启动、环境检查 |
+| `小组工单.exe`、`desktop/`、`runtime/` | Windows 启动器、可读源码、内置便携环境与校验信息 |
 | `helpdesk/tests/` | 权限、并发和业务测试 |
 
 仓库根目录 PowerShell 验证（路径按自己的工具目录调整）：
