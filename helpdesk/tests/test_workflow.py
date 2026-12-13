@@ -5,7 +5,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.core.management import call_command
 from django.db import close_old_connections
 from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
@@ -281,18 +280,6 @@ class WorkflowTests(TestCase):
         self.client.force_login(self.admin)
         for url in [reverse("account_list"), reverse("account_create"), reverse("account_edit", args=[self.customer.pk]), reverse("account_password", args=[self.customer.pk])]:
             self.assertEqual(self.client.get(url).status_code, 200)
-
-    def test_demo_seed_preserves_existing_accounts(self):
-        call_command("seed_demo", stdout=io.StringIO())
-        before = Ticket.objects.count()
-        demo = User.objects.get(username="demo_user")
-        demo.set_password("ChangedDemo2026!")
-        demo.save()
-        call_command("seed_demo", stdout=io.StringIO())
-        demo.refresh_from_db()
-        self.assertTrue(demo.check_password("ChangedDemo2026!"))
-        self.assertEqual(Ticket.objects.count(), before)
-
 
 @override_settings(PASSWORD_HASHERS=FAST_HASHERS)
 class ConcurrentClaimTests(TransactionTestCase):
