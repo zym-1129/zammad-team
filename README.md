@@ -1,74 +1,79 @@
 # 小组工单系统
 
-面向课程小组的轻量网页工单系统，帮助用户提交问题，帮助处理人员分工、回复和记录处理结果。
+用 Python 和 Django 实现的课程实践项目。用户提出问题，处理人员接单、沟通并记录结果，用户最后评价。
 
-**当前阶段：功能设计与环境准备。14 项功能和技术方案已确认，开发环境已在 Windows 上检查通过，工单业务尚未实现。**
+**F01～F14 已实现，可在本机运行测试。** 包括登录、三角色权限、提单、查询、回复、状态、接单与改派、分类、优先级、截图、统计、用户管理和评价。实际验收范围见[开发计划与验收](docs/开发计划与验收.md)。
 
-采用 Python 3.14、Django 5.2 LTS、SQLite、Django 模板和 Bootstrap 5，Windows 共享演示使用 Waitress。
+技术：Python 3.14、Django 5.2 LTS、SQLite、Django 模板、Bootstrap 5.3.9、Pillow、Waitress。无需 Docker、虚拟机、Redis、Node.js 或另装数据库。静态资源随仓库提供。
 
-## 项目目标
+当前实现提交在 `feature/ticket-system` 分支，通过 Pull Request 评审；合并前请按下面的分支命令获取，`main` 仍可能只有环境与设计文件。合并后可使用主分支。
 
-让小组成员能理解、实现和讲解完整流程：
+## 新电脑首次运行（Windows）
 
-```text
-用户提交问题 → 处理人员接单 → 沟通与处理 → 标记完成 → 用户评价
+先安装 Python 3.14 和 Git，具体点击步骤见[技术选型与环境安装](docs/技术选型与环境安装.md)。在 PowerShell 执行：
+
+```powershell
+git clone -b feature/ticket-system https://github.com/zym-1129/zammad-team.git
+Set-Location zammad-team
+.\setup.cmd --demo
+.\start.cmd
 ```
 
-采用清晰的页面、三种工单状态和简单的协作规则，逐步完成全部已确认功能。
+等待安装输出 `Setup complete`，启动后打开 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**。服务窗口保持打开，按 `Ctrl+C` 停止。以后启动只运行 `start.cmd`。
 
-## 已确认的功能
+默认把虚拟环境与数据放在 `D:\TicketSystemTools`；没有 D 盘则使用用户目录下的 `TicketSystemTools`。可指定目录，但安装和启动必须一致：
 
-| 编号 | 功能 |
+```powershell
+.\setup.cmd --demo --tools-root 'C:\TicketSystemTools'
+.\start.cmd --tools-root 'C:\TicketSystemTools'
+```
+
+### 演示账号
+
+仅执行 `setup.cmd --demo` 时创建，初始密码均为 **`DemoTicket2026!`**，仅用于本机练习。
+
+| 身份 | 账号 |
 | --- | --- |
-| F01 | 账号登录与退出 |
-| F02 | 用户角色与权限 |
-| F03 | 提交工单 |
-| F04 | 我的工单 |
-| F05 | 工单详情与回复 |
-| F06 | 工单处理状态 |
-| F07 | 工单管理列表、搜索和筛选 |
-| F08 | 接单与负责人 |
-| F09 | 问题分类 |
-| F10 | 优先级 |
-| F11 | 上传截图 |
-| F12 | 简单统计 |
-| F13 | 用户管理 |
-| F14 | 处理结果评价 |
+| 管理员 | `demo_admin` |
+| 处理人员 | `demo_agent`、`demo_agent2` |
+| 普通用户 | `demo_user`、`demo_user2` |
 
-## 设计文档阅读顺序
+重复执行演示初始化不会重置已有账号或工单。共享前应创建自己的账号并停用演示账号，步骤见管理员手册。不要向公网开放课程演示服务。
 
-1. [功能需求](docs/功能需求.md)：14 项功能具体做什么、业务规则和验收条件。
-2. [页面与操作流程](docs/页面与操作流程.md)：每个页面的入口、字段、按钮与流程。
-3. [角色与权限](docs/角色与权限.md)：普通用户、处理人员和管理员分别能做什么。
-4. [数据设计草案](docs/数据设计草案.md)：用户、工单、回复、附件和评价如何关联。
-5. [开发计划与验收](docs/开发计划与验收.md)：分阶段实现全部功能并安排小组测试。
-6. [仓库与参考资料](docs/仓库与参考资料.md)：协作方式、项目边界和 Zammad 参考地址。
-7. [技术选型与环境安装](docs/技术选型与环境安装.md)：所需软件、独立环境、VS Code 解释器和安装检查。
+## 使用与维护文档
 
-14 项功能已由小组确认；字段限制、权限细节和页面安排是本轮细化草案，可在实现前继续调整。
+- [管理员操作手册](docs/管理员操作手册.md)：首次安装、创建账号、分工、共享访问、停机和备份。
+- [使用者操作手册](docs/使用者操作手册.md)：普通用户和处理人员逐步点击、完整演练。
+- [技术选型与环境安装](docs/技术选型与环境安装.md)：依赖、工具目录、VS Code、配置变量和故障排查。
+- [功能需求](docs/功能需求.md)、[页面与操作流程](docs/页面与操作流程.md)、[角色与权限](docs/角色与权限.md)。
+- [数据设计草案（已落地说明）](docs/数据设计草案.md)、[界面设计](docs/界面设计.md)、[开发计划与验收](docs/开发计划与验收.md)。
+- [仓库与参考资料](docs/仓库与参考资料.md)、[协作约定](协作约定.md)、[自动化约定](AGENTS.md)。
 
-## 获取项目
+## 代码结构与验证
 
-```sh
-git clone https://github.com/zym-1129/zammad-team.git
-cd zammad-team
+| 路径 | 内容 |
+| --- | --- |
+| `config/` | Django 配置、URL、WSGI |
+| `helpdesk/models.py`、`migrations/` | 模型与数据库迁移 |
+| `helpdesk/forms.py`、`services.py` | 输入校验、权限、事务和业务操作 |
+| `helpdesk/views/` | 工单与用户页面 |
+| `templates/`、`static/` | 界面与本地资源 |
+| `scripts/` | 安装、启动、环境检查 |
+| `helpdesk/tests/` | 权限、并发和业务测试 |
+
+仓库根目录 PowerShell 验证（路径按自己的工具目录调整）：
+
+```powershell
+$Python = 'D:\TicketSystemTools\Environments\team-ticket\Scripts\python.exe'
+$env:TICKET_DATA_DIR = 'D:\TicketSystemTools\Data'
+& $Python manage.py check
+& $Python manage.py test helpdesk.tests --noinput
 ```
 
-仓库地址沿用小组原有名称。新项目以 `main` 为主分支，独立维护自己的源码和提交历史。
-获取后按[环境安装说明](docs/技术选型与环境安装.md)安装 `requirements.txt` 并运行环境检查。
-目前可评审设计和检查依赖；真实工单页面、账号初始化和业务服务启动步骤将在实现并验证后补充。
+测试使用独立测试数据库，不清空运行中的业务库。业务数据在工具目录 `Data`，包含数据库、截图和本地密钥；正常关闭后会保留，**GitHub 不保存这些数据**。两人共用数据时连接同一台主机；各自启动则各有一套数据。
 
-## 与 Zammad 的关系
+## 协作与边界
 
-Zammad 用于参考工单流程和交互设计，本项目按小组确定的需求自行实现。
-旧源码、环境文档和修改已移出工作区归档；旧虚拟机、Docker 配置和初始账号不属于本项目环境。
-参考入口见[仓库与参考资料](docs/仓库与参考资料.md)。
+本仓库独立维护，Zammad 仅作业务参考，未复制其应用源码。项目许可证待小组选择，Bootstrap 保留原 MIT 许可证。
 
-## 小组协作
-
-- 每个功能使用单独分支开发，通过 Pull Request 合并到 `main`。
-- 需求和任务使用稳定的 F01～F14 编号，方便分工和验收。
-- 技术选型已确认，项目许可证待小组确认；当前仓库没有复制 Zammad 的应用源码。
-- 密码、数据库、上传文件、密钥和本机备份不提交到 GitHub。
-
-本工作区的维护约定见[协作约定](协作约定.md)，自动化修改前同时阅读 [AGENTS.md](AGENTS.md)。
+每项修改建功能分支，经 Pull Request 合并到 `main`。源码和迁移入库，密码、数据库、截图、备份、虚拟环境留在仓库外。第一版不包含邮件、微信、公开注册、自动推送、重开/删除工单或公网生产部署。

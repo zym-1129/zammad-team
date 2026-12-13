@@ -2,7 +2,7 @@
 
 继续任务前，请先阅读 `协作约定.md`、`README.md` 和当前任务涉及的设计文档。
 
-- 当前项目是小组自行设计的轻量工单系统，已确认实现 F01～F14；当前处于功能设计与环境准备阶段，业务代码尚未实现。
+- 当前项目是小组自行设计的轻量工单系统，已确认实现 F01～F14；当前 F01～F14 已有业务实现与本机测试，后续修改应保持权限、事务和持久化规则。
 - Zammad 仅作参考，旧项目已移出工作区。不要恢复旧安装指南、源码、开发容器或初始化账号。
 - 技术选型已确认：Python 3.14、Django 5.2 LTS、SQLite、Django 模板、Bootstrap 5；Waitress 用于 Windows 共享演示，Pillow 用于图片处理。
 - 环境依赖由 requirements.txt 固定，Bootstrap 使用已校验的本地静态资源。不要因旧环境要求 Ruby、Elasticsearch、Docker 或虚拟机。

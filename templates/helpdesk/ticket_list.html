@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block title %}{% if mode == 'all' %}工单管理{% else %}我的工单{% endif %} · 小组工单{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<h1>
+{% if mode == 'all' %}工单管理{% else %}我的工单{% endif %}
+</h1>
+<p>
+{% if mode == 'all' %}查看全部问题，接单并跟进处理。{% else %}查看你提出的问题和每一次进展。{% endif %}
+</p>
+</div>
+<a class="btn btn-primary" href="{% url 'ticket_create' %}">新建工单</a>
+</div>
+<section class="panel">
+<form method="get" class="filter-bar">
+<div class="filter-query">
+<label for="query">搜索工单</label>
+<input class="form-control" id="query" type="search" name="q" value="{{ query }}" placeholder="输入工单编号或标题">
+</div>
+<div>
+<label for="status">处理状态</label>
+<select class="form-select" name="status" id="status">
+<option value="">全部状态</option>
+{% for value,label in statuses %}
+<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+<button class="btn btn-primary" type="submit">搜索</button>
+<a class="btn btn-outline-secondary" href="{% if mode == 'all' %}{% url 'ticket_manage' %}{% else %}{% url 'ticket_list' %}{% endif %}">重置</a>
+</form>
+{% include 'partials/tickets_table.html' with tickets=page %}{% include 'partials/pagination.html' %}
+</section>
+{% endblock %}

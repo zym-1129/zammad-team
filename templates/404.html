@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel error-panel">
+<h1>页面不存在</h1>
+<p>请检查地址，或返回工作台查找有权访问的工单。</p>
+<a href="{% url 'dashboard' %}" class="btn btn-primary">返回工作台</a>
+</section>
+{% endblock %}{% block public_content %}
+<div class="error-panel">
+<h1>页面不存在</h1>
+<a href="{% url 'login' %}">返回登录</a>
+</div>
+{% endblock %}
