@@ -1,0 +1,31 @@
+{
+  "version": "5.3.9",
+  "package_source": "https://registry.npmjs.org/bootstrap/-/bootstrap-5.3.9.tgz",
+  "package_integrity": "sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==",
+  "official_sri": {
+    "css/bootstrap.min.css": "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX",
+    "js/bootstrap.bundle.min.js": "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+  },
+  "files": [
+    {
+      "path": "css/bootstrap.min.css",
+      "sha256": "9caac977a0af0c2229abd397eee3345899c4020da2a1a0b711c1cc543fe3719d"
+    },
+    {
+      "path": "css/bootstrap.min.css.map",
+      "sha256": "18f584922933e424f32ec9484c9b4acdfda2706d303c6ed1bdf2db1bf0ab7ad3"
+    },
+    {
+      "path": "js/bootstrap.bundle.min.js",
+      "sha256": "4ad2ad30a7df1fa0a615c4cfeb1aeffbe92019a8dff0262c99464acbd56dca5c"
+    },
+    {
+      "path": "js/bootstrap.bundle.min.js.map",
+      "sha256": "b42b15c99f0aa4a8ab19ff5c865114bc3be412f00e458314e742554f7a835b5f"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "bc0cd18d94c028f1c0b62ec9fdaddcb9921c1e07c29cf52dc7df8cca9daf2488"
+    }
+  ]
+}
