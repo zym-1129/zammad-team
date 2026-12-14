@@ -59,10 +59,13 @@ def main():
             "licenses": "Python LICENSE.txt and each package's .dist-info license files are inside the archive."}
         (destination / "windows-x64.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    subprocess.run([str(compiler), "/nologo", "/target:winexe", "/platform:anycpu", "/optimize+",
+    common = [str(compiler), "/nologo", "/target:winexe", "/platform:anycpu", "/optimize+",
         "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll", "/r:System.Web.Extensions.dll",
-        "/r:System.IO.Compression.dll", "/r:System.IO.Compression.FileSystem.dll",
-        "/out:" + str(root / "小组工单.exe"), str(root / "desktop/Launcher.cs")], check=True)
+        "/r:System.IO.Compression.dll", "/r:System.IO.Compression.FileSystem.dll"]
+    sources = [str(root / "desktop" / name) for name in
+        ("Launcher.cs", "NetworkSupport.cs", "TailscaleInstaller.cs", "Uninstaller.cs", "Updater.cs")]
+    for entry, name in (("Program", "小组工单.exe"), ("UninstallProgram", "卸载小组工单.exe"), ("UpdateProgram", "desktop/更新助手.exe")):
+        subprocess.run(common + ["/main:" + entry, "/out:" + str(root / name)] + sources, check=True)
     print("Portable runtime and launcher built:", manifest["sha256"], manifest["bytes"], "bytes")
 
 
