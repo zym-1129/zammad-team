@@ -1,0 +1,19 @@
+{
+  "python": "3.14.6",
+  "platform": "Windows x64",
+  "archive": "windows-x64.zip",
+  "sha256": "d2a9171112f56850147546d0dca88b9d64d46d86d6b46484909d93543b8a3466",
+  "bytes": 28313772,
+  "python_source": "https://www.python.org/ftp/python/3.14.6/python-3.14.6-embed-amd64.zip",
+  "python_source_sha256": "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c",
+  "requirements_sha256": "576cd51b6caec166075577db648f54f2f36695b753d43362f3df989f0eb351f3",
+  "dependencies": [
+    "asgiref==3.13.0",
+    "Django==5.2.20",
+    "pillow==13.0.0",
+    "sqlparse==0.6.1",
+    "tzdata==2026.6",
+    "waitress==3.0.2"
+  ],
+  "licenses": "Python LICENSE.txt and each package's .dist-info license files are inside the archive."
+}

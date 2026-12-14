@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}{{ heading }} · 小组工单{% endblock %}{% block content %}
+<a class="back-link" href="{% url 'account_list' %}">返回用户列表</a>
+<div class="page-heading">
+<div>
+<h1>{{ heading }}</h1>
+{% if target %}
+<p>{{ target }} / {{ target.username }}</p>
+{% else %}
+<p>创建账号后，请私下告知成员登录方式。</p>
+{% endif %}
+</div>
+</div>
+<section class="panel form-panel account-form">
+<form method="post" data-dirty-form>
+{% csrf_token %}{% include 'partials/fields.html' %}
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">保存</button>
+<a class="btn btn-outline-secondary" href="{% url 'account_list' %}" data-cancel>取消</a>
+</div>
+</form>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% block title %}工作台 · 小组工单{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<p class="page-context">
+{% now 'm月d日' %}
+</p>
+<h1>你好，{{ user }}。</h1>
+<p>从这里查看问题进度，开始今天的协作。</p>
+</div>
+<a class="btn btn-primary" href="{% url 'ticket_create' %}">新建工单</a>
+</div>
+<section class="stats-strip" aria-label="工单统计">
+{% for label,count,value in stats %}
+<a href="{% if user.is_operator %}{% url 'ticket_manage' %}{% else %}{% url 'ticket_list' %}{% endif %}?status={{ value }}">
+<span>{{ label }}</span>
+<strong>{{ count }}</strong>
+{% if value == 'pending' %}
+<span class="stat-hint">等待接单</span>
+{% elif value == 'processing' %}
+<span class="stat-hint">正在跟进</span>
+{% elif value == 'completed' %}
+<span class="stat-hint">已记录结果</span>
+{% else %}
+<span class="stat-hint">
+{% if user.is_operator %}全部可见工单{% else %}由你提出{% endif %}
+</span>
+{% endif %}
+</a>
+{% endfor %}
+</section>
+<section class="panel">
+<div class="panel-heading">
+<div>
+<h2>最近更新</h2>
+<p>
+{% if user.is_operator %}留意待接单的问题，也看看正在推进的事项。{% else %}你的反馈与处理人员的最新进展。{% endif %}
+</p>
+</div>
+<a href="{% if user.is_operator %}{% url 'ticket_manage' %}{% else %}{% url 'ticket_list' %}{% endif %}">查看全部</a>
+</div>
+{% include 'partials/tickets_table.html' %}
+</section>
+<div class="workspace-note">
+<span class="note-dot" aria-hidden="true">
+</span>工单会在正常停止、再次启动后保留。完成的问题也能继续查询。</div>
+{% endblock %}

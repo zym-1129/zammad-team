@@ -1,0 +1,141 @@
+{% extends 'base.html' %}{% block title %}{{ ticket.title }} · 小组工单{% endblock %}
+{% block content %}
+<a class="back-link" href="{% if user.is_operator %}{% url 'ticket_manage' %}{% else %}{% url 'ticket_list' %}{% endif %}">返回工单列表</a>
+<div class="page-heading detail-heading">
+<div>
+<p class="ticket-number">{{ ticket.number }}</p>
+<h1>{{ ticket.title }}</h1>
+<p>{{ ticket.creator }} 提出 · {{ ticket.created_at|date:'Y-m-d H:i' }}</p>
+</div>
+<span class="status status-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+</div>
+<div class="detail-layout">
+<div class="conversation-column">
+<section class="panel original-issue">
+<h2>问题描述</h2>
+<div class="message-body">{{ ticket.description|linebreaksbr }}</div>
+{% include 'partials/attachments.html' with attachments=initial_attachments %}
+</section>
+<section class="panel conversation">
+<h2>沟通记录 <span class="subtle-count">{{ replies|length }}</span>
+</h2>
+<div class="timeline">
+{% for reply in replies %}
+<article class="reply {% if reply.kind == 'resolution' %}reply-resolution{% endif %}">
+<div class="reply-top">
+<strong>{{ reply.author }}</strong>
+{% if reply.kind == 'resolution' %}
+<span class="resolution-label">处理结果</span>
+{% endif %}
+<time>{{ reply.created_at|date:'m-d H:i' }}</time>
+</div>
+<div class="message-body">{{ reply.body|linebreaksbr }}</div>
+{% include 'partials/attachments.html' with attachments=reply.attachments.all %}
+</article>
+{% empty %}
+<p class="empty-conversation">还没有回复，后续沟通会按时间记录在这里。</p>
+{% endfor %}
+</div>
+{% if can_reply %}
+<form method="post" enctype="multipart/form-data" class="reply-form">
+{% csrf_token %}
+<input type="hidden" name="action" value="reply">
+{% include 'partials/fields.html' with form=action_forms.reply %}
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">发送回复</button>
+<span class="field-help">回复对提单人和有权限的处理人员可见。</span>
+</div>
+</form>
+{% elif ticket.status == 'completed' %}
+<div class="closed-note">工单已完成，历史记录已保留。如有新问题，可以另建工单。</div>
+{% endif %}
+</section>
+{% if rating %}
+<section class="panel rating-panel">
+<h2>用户评价</h2>
+<strong class="rating-result">{{ rating.get_score_display }}</strong>
+<p class="message-body">{{ rating.comment|default:'未填写文字说明。'|linebreaksbr }}</p>
+<small>{{ rating.author }} · {{ rating.created_at|date:'Y-m-d H:i' }}</small>
+</section>
+{% elif can_rate %}
+<section class="panel rating-panel">
+<h2>问题解决得怎么样？</h2>
+<p class="text-muted">你可以为本次处理提交一次评价。</p>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="rate">
+{% include 'partials/fields.html' with form=action_forms.rate %}
+<button class="btn btn-primary" type="submit">提交评价</button>
+</form>
+</section>
+{% endif %}
+</div>
+<aside class="ticket-sidebar">
+<section class="panel">
+<h2>工单信息</h2>
+<dl class="ticket-attributes">
+<dt>状态</dt>
+<dd>{{ ticket.get_status_display }}</dd>
+<dt>分类</dt>
+<dd>{{ ticket.get_category_display }}</dd>
+<dt>优先级</dt>
+<dd>
+<span class="priority priority-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span>
+</dd>
+<dt>负责人</dt>
+<dd>{{ ticket.owner|default:'暂未接单' }}</dd>
+<dt>提出人</dt>
+<dd>{{ ticket.creator }}</dd>
+<dt>最近更新</dt>
+<dd>{{ ticket.updated_at|date:'Y-m-d H:i' }}</dd>
+{% if ticket.completed_at %}
+<dt>完成时间</dt>
+<dd>{{ ticket.completed_at|date:'Y-m-d H:i' }}</dd>
+{% endif %}
+</dl>
+{% if can_claim %}
+<form method="post" class="sidebar-action">
+{% csrf_token %}
+<input type="hidden" name="action" value="claim">
+{% include 'partials/fields.html' with form=action_forms.claim %}
+<button class="btn btn-primary w-100" type="submit">接单</button>
+</form>
+{% endif %}
+{% if can_priority %}
+<details class="action-details" {% if action_forms.priority.errors %}open{% endif %}>
+<summary>调整优先级</summary>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="priority">
+{% include 'partials/fields.html' with form=action_forms.priority %}
+<button class="btn btn-outline-primary" type="submit">保存优先级</button>
+</form>
+</details>
+{% endif %}
+{% if can_assign %}
+<details class="action-details" {% if action_forms.assign.errors %}open{% endif %}>
+<summary>改派负责人</summary>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="assign">
+{% include 'partials/fields.html' with form=action_forms.assign %}
+<button class="btn btn-outline-primary" type="submit">保存负责人</button>
+</form>
+</details>
+{% endif %}
+</section>
+{% if can_process %}
+<section class="panel completion-panel">
+<h2>处理完成</h2>
+<p>确认问题已解决后，记录结果并完成工单。</p>
+<form method="post" data-confirm="确认保存处理结果并完成工单？完成后不能再追加回复。">
+{% csrf_token %}
+<input type="hidden" name="action" value="finish">
+{% include 'partials/fields.html' with form=action_forms.finish %}
+<button class="btn btn-success w-100" type="submit">确认完成</button>
+</form>
+</section>
+{% endif %}
+</aside>
+</div>
+{% endblock %}

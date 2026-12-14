@@ -1,0 +1,47 @@
+<div class="table-responsive">
+<table class="table ticket-table">
+<thead>
+<tr>
+<th scope="col">工单</th>
+<th scope="col">分类 / 优先级</th>
+<th scope="col">状态</th>
+<th scope="col">负责人</th>
+{% if mode == 'all' %}
+<th scope="col">提出人</th>
+{% endif %}
+<th scope="col">更新时间</th>
+</tr>
+</thead>
+<tbody>
+{% for ticket in tickets %}
+<tr>
+<td class="ticket-title-cell">
+<a href="{% url 'ticket_detail' ticket.pk %}">{{ ticket.title }}</a>
+<span class="ticket-number">{{ ticket.number }}</span>
+</td>
+<td>{{ ticket.get_category_display }}<span class="priority priority-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span>
+</td>
+<td>
+<span class="status status-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+</td>
+<td>{{ ticket.owner|default:'暂未接单' }}</td>
+{% if mode == 'all' %}
+<td>{{ ticket.creator }}</td>
+{% endif %}
+<td class="date-cell">{{ ticket.updated_at|date:'m-d H:i' }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="6">
+<div class="empty-state">
+<span class="empty-symbol" aria-hidden="true">▤</span>
+<h2>这里还没有工单</h2>
+<p>可以调整搜索条件，或记录一个需要协助的问题。</p>
+<a class="btn btn-primary" href="{% url 'ticket_create' %}">新建工单</a>
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>

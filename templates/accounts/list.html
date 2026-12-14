@@ -1,0 +1,58 @@
+{% extends 'base.html' %}{% block title %}用户管理 · 小组工单{% endblock %}{% block content %}
+<div class="page-heading">
+<div>
+<h1>用户管理</h1>
+<p>为成员分配合适的身份，保留每个人的处理记录。</p>
+</div>
+<a class="btn btn-primary" href="{% url 'account_create' %}">新增用户</a>
+</div>
+<section class="panel">
+<form method="get" class="filter-bar">
+<div class="filter-query">
+<label for="member-query">搜索成员</label>
+<input class="form-control" id="member-query" type="search" name="q" value="{{ query }}" placeholder="账号或姓名">
+</div>
+<button class="btn btn-primary" type="submit">搜索</button>
+<a class="btn btn-outline-secondary" href="{% url 'account_list' %}">重置</a>
+</form>
+<div class="table-responsive">
+<table class="table ticket-table">
+<thead>
+<tr>
+<th>成员</th>
+<th>角色</th>
+<th>状态</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+{% for member in page %}
+<tr>
+<td>
+<strong>{{ member }}</strong>
+<span class="ticket-number">{{ member.username }}</span>
+</td>
+<td>{{ member.get_role_display }}</td>
+<td>
+{% if member.is_active %}
+<span class="status status-completed">启用</span>
+{% else %}
+<span class="status status-inactive">已停用</span>
+{% endif %}
+</td>
+<td class="row-actions">
+<a href="{% url 'account_edit' member.pk %}">编辑用户</a>
+<a href="{% url 'account_password' member.pk %}">重置密码</a>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="4" class="empty-state">没有找到匹配的用户，请调整搜索条件。</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% include 'partials/pagination.html' %}
+</section>
+{% endblock %}

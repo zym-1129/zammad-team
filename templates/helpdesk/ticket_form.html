@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}新建工单 · 小组工单{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'ticket_list' %}">返回我的工单</a>
+<div class="page-heading">
+<div>
+<h1>新建工单</h1>
+<p>把问题说清楚，方便处理人员尽快接手。</p>
+</div>
+</div>
+<div class="form-layout">
+<section class="panel form-panel">
+<form method="post" enctype="multipart/form-data" data-dirty-form>
+{% csrf_token %}{% include 'partials/fields.html' %}
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">提交工单</button>
+<a class="btn btn-outline-secondary" href="{% url 'ticket_list' %}" data-cancel>取消</a>
+</div>
+</form>
+</section>
+<aside class="writing-guide">
+<h2>怎样描述更容易处理？</h2>
+<ul>
+<li>问题发生在什么时候？</li>
+<li>看到了什么错误或异常？</li>
+<li>已经尝试过哪些方法？</li>
+</ul>
+<p>截图可以帮助说明现象。上传前请遮住密码和个人信息。</p>
+<div class="guide-status">提交后为“待处理”，由处理人员接单。</div>
+</aside>
+</div>
+{% endblock %}

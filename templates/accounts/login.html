@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block title %}登录 · 小组工单{% endblock %}
+{% block public_content %}
+<div class="login-layout">
+<section class="login-story">
+<a class="brand" href="{% url 'login' %}">
+<span class="brand-symbol" aria-hidden="true">▤</span>小组工单</a>
+<div>
+<h1>一个问题，<br>一条清楚的处理记录。</h1>
+<p>把零散的反馈放在一起，知道谁在处理，也知道问题解决到了哪一步。</p>
+<ol class="login-steps">
+<li>记录问题</li>
+<li>分工处理</li>
+<li>确认结果</li>
+</ol>
+</div>
+<small>课程实践 · 小组协作</small>
+</section>
+<section class="login-form-area">
+<div class="login-form-wrap">
+<h2>登录工作空间</h2>
+<p class="text-muted">使用管理员为你创建的账号。</p>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ next }}">
+{% include 'partials/fields.html' %}
+<button class="btn btn-primary w-100" type="submit">登录</button>
+</form>
+<p class="login-help">账号或密码有问题？请联系小组管理员。</p>
+</div>
+</section>
+</div>
+{% endblock %}

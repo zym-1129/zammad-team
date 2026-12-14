@@ -1,0 +1,10 @@
+{% if attachments %}
+<div class="attachment-list">
+{% for image in attachments %}
+<a href="{% url 'attachment' image.pk %}" target="_blank" rel="noopener">
+<img src="{% url 'attachment' image.pk %}" alt="{{ image.original_name }}" loading="lazy">
+<span>{{ image.original_name }}</span>
+</a>
+{% endfor %}
+</div>
+{% endif %}

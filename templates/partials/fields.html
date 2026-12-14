@@ -1,0 +1,26 @@
+{% if form.non_field_errors %}
+<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+{% endif %}
+{% for field in form %}{% if field.is_hidden %}{{ field }}{% if field.errors %}
+<div class="text-danger">{{ field.errors }}</div>
+{% endif %}{% else %}
+<div class="field-group">
+{% if field.field.widget.input_type == 'checkbox' %}
+<div class="form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+</div>
+{% else %}
+<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}
+<span class="required-mark"> *</span>
+{% endif %}
+</label>{{ field }}{% endif %}
+{% if field.help_text %}
+<div class="field-help">{{ field.help_text }}</div>
+{% endif %}{% if field.errors %}
+<div class="field-error" role="alert">{{ field.errors }}</div>
+{% endif %}{% if field.name == 'images' %}
+<div class="field-help">PNG / JPEG，每张不超过 5 MB，每次最多 3 张。</div>
+<div class="image-previews" data-previews>
+</div>
+{% endif %}
+</div>
+{% endif %}{% endfor %}
