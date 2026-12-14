@@ -6,12 +6,12 @@
 
 技术：Python 3.14、Django 5.2 LTS、SQLite、Django 模板、Bootstrap 5.3.9、Pillow、Waitress。无需 Docker、虚拟机、Redis、Node.js 或另装数据库。静态资源随仓库提供。
 
-当前实现提交在 `feature/ticket-system` 分支，通过 Pull Request 评审；合并前请按下面的分支命令获取，`main` 仍可能只有环境与设计文件。合并后可使用主分支。
+完整工单系统、Windows 便携启动器与停服提交防护统一在 `main` 主分支提供。新成员直接 clone 默认主分支即可使用。
 
 ## 新电脑双击运行（Windows 10/11 64 位）
 
 ```powershell
-git clone -b feature/ticket-system https://github.com/zym-1129/zammad-team.git
+git clone https://github.com/zym-1129/zammad-team.git
 ```
 
 打开得到的文件夹，双击 **小组工单.exe**，点击 **启动本机服务**。首次自动释放内置环境、创建数据库与账号，成功后自动打开浏览器。**不需要另装 Python、数据库或依赖，也不需要先运行 setup.cmd。** 不要只复制 exe，保留整个仓库；下载源码 ZIP 时先全部解压。
@@ -92,6 +92,6 @@ $env:TICKET_DATA_DIR = 'D:\TicketSystemTools\Data'
 
 每项修改建功能分支，经 Pull Request 合并到 `main`。源码和迁移入库，密码、数据库、截图、备份、虚拟环境留在仓库外。第一版不包含邮件、微信、公开注册、自动推送、重开/删除工单或公网生产部署。
 
-`main` 已启用保护：必须通过 PR，至少 1 位有写权限的其他成员审核批准；管理员也遵守，禁止强制推送和删除。尚未启用必需自动检查。队友需先接受仓库邀请，不能自行批准自己创建的 PR。详细规则见[仓库与参考资料](docs/仓库与参考资料.md)。
+`main` 保留通过 PR 合并、禁止强制推送和删除的保护，管理员也遵守；按小组当前要求，不再强制其他成员审核批准。尚未启用必需自动检查。详细规则见[仓库与参考资料](docs/仓库与参考资料.md)。
 
 提交前会检查服务连接；检查失败时保留当前表单和截图，提示尚未发送，不会自动补发。实际发送途中断线可能无法确认是否保存，恢复后先核对记录。详见[停服提交测试记录](docs/停服提交测试记录.md)。
